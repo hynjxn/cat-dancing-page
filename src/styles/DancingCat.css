@@ -1,0 +1,513 @@
+.dancing-cat-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.cat-status {
+  text-align: center;
+}
+
+.dance-counter {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  margin: 0;
+  color: white;
+  font-size: 1.1rem;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.count-number {
+  font-weight: bold;
+  color: #fff200;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.cat-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 250px;
+  height: 250px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border-radius: 50%;
+  outline: none;
+}
+
+.cat-wrapper:focus {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.6);
+}
+
+.cat-wrapper:hover {
+  transform: scale(1.02);
+}
+
+.dance-effects {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.music-note {
+  position: absolute;
+  font-size: 1.5rem;
+  color: #fff200;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  animation: floatNote 2s ease-in-out infinite;
+}
+
+.note-1 {
+  top: 10%;
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.note-2 {
+  top: 20%;
+  right: 15%;
+  animation-delay: 0.5s;
+}
+
+.note-3 {
+  bottom: 25%;
+  left: 15%;
+  animation-delay: 1s;
+}
+
+.note-4 {
+  bottom: 15%;
+  right: 20%;
+  animation-delay: 1.5s;
+}
+
+@keyframes floatNote {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-20px) scale(1.2);
+    opacity: 1;
+  }
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cat-image {
+  width: 200px;
+  height: 200px;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+  transition: all 0.3s ease;
+}
+
+.cat-wrapper.dancing .cat-image {
+  animation: catDance 2s ease-in-out infinite;
+}
+
+@keyframes catDance {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  15% {
+    transform: translateY(-20px) rotate(-5deg) scale(1.05);
+  }
+
+  30% {
+    transform: translateY(-10px) rotate(5deg) scale(0.95);
+  }
+
+  45% {
+    transform: translateY(-30px) rotate(-3deg) scale(1.1);
+  }
+
+  60% {
+    transform: translateY(-5px) rotate(8deg) scale(0.9);
+  }
+
+  75% {
+    transform: translateY(-25px) rotate(-2deg) scale(1.05);
+  }
+
+  90% {
+    transform: translateY(-10px) rotate(3deg) scale(0.98);
+  }
+
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+.cat-wrapper.dancing {
+  animation: containerFloat 3s ease-in-out infinite;
+}
+
+@keyframes containerFloat {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-10px);
+  }
+
+  50% {
+    transform: translateX(10px);
+  }
+
+  75% {
+    transform: translateX(-5px);
+  }
+}
+
+.control-button {
+  border: none;
+  border-radius: 25px;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+  min-width: 120px;
+}
+
+.control-button.primary {
+  background: linear-gradient(45deg, #ff6b6b, #ffa500);
+  box-shadow: 0 8px 15px rgba(255, 107, 107, 0.3);
+}
+
+.control-button.secondary {
+  background: linear-gradient(45deg, #74b9ff, #0984e3);
+  box-shadow: 0 8px 15px rgba(116, 185, 255, 0.3);
+}
+
+.instructions {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.8rem 1.5rem;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.instructions p {
+  margin: 0;
+  color: white;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.control-button.primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 20px rgba(255, 107, 107, 0.4);
+  background: linear-gradient(45deg, #ff5252, #ff9800);
+}
+
+.control-button.secondary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 20px rgba(116, 185, 255, 0.4);
+  background: linear-gradient(45deg, #0984e3, #74b9ff);
+}
+
+.control-button:active {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(255, 107, 107, 0.3);
+}
+
+.control-button:focus {
+  outline: none;
+  box-shadow: 0 8px 15px rgba(255, 107, 107, 0.3), 0 0 0 3px rgba(255, 255, 255, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-wrapper.dancing .cat-image,
+  .cat-wrapper.dancing {
+    animation: none;
+  }
+
+  .cat-wrapper.dancing .cat-image {
+    animation: gentlePulse 3s ease-in-out infinite;
+  }
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* 반응형 디자인 - 태블릿 */
+@media (max-width: 768px) {
+  .dancing-cat-container {
+    gap: 1.2rem;
+    padding: 1rem;
+    max-width: 500px;
+  }
+
+  .cat-wrapper {
+    width: 220px;
+    height: 220px;
+  }
+
+  .cat-image {
+    width: 180px;
+    height: 180px;
+  }
+
+  .control-button {
+    padding: 12px 24px;
+    font-size: 1.1rem;
+    min-width: 110px;
+  }
+
+  .controls {
+    gap: 1rem;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .dance-counter {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .instructions {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .instructions p {
+    font-size: 0.85rem;
+  }
+
+  @keyframes catDance {
+    0% {
+      transform: translateY(0) rotate(0deg) scale(1);
+    }
+
+    15% {
+      transform: translateY(-15px) rotate(-4deg) scale(1.03);
+    }
+
+    30% {
+      transform: translateY(-8px) rotate(4deg) scale(0.97);
+    }
+
+    45% {
+      transform: translateY(-20px) rotate(-2deg) scale(1.05);
+    }
+
+    60% {
+      transform: translateY(-4px) rotate(6deg) scale(0.95);
+    }
+
+    75% {
+      transform: translateY(-18px) rotate(-1deg) scale(1.02);
+    }
+
+    90% {
+      transform: translateY(-8px) rotate(2deg) scale(0.98);
+    }
+
+    100% {
+      transform: translateY(0) rotate(0deg) scale(1);
+    }
+  }
+}
+
+/* 반응형 디자인 - 모바일 */
+@media (max-width: 480px) {
+  .dancing-cat-container {
+    gap: 1rem;
+    padding: 1rem 0.5rem;
+    max-width: 100%;
+    min-height: 100vh;
+    justify-content: center;
+  }
+
+  .cat-wrapper {
+    width: 170px;
+    height: 170px;
+  }
+
+  .cat-image {
+    width: 140px;
+    height: 140px;
+  }
+
+  .control-button {
+    padding: 12px 20px;
+    font-size: 1rem;
+    border-radius: 20px;
+    min-width: 100px;
+    flex: 1;
+    max-width: 140px;
+  }
+
+  .controls {
+    gap: 0.8rem;
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
+  }
+
+  .dance-counter {
+    font-size: 0.95rem;
+    padding: 0.5rem 0.8rem;
+    white-space: nowrap;
+  }
+
+  .instructions {
+    padding: 0.8rem 1rem;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .instructions p {
+    font-size: 0.85rem;
+  }
+
+  .music-note {
+    font-size: 1.3rem;
+  }
+
+  @keyframes catDance {
+    0% {
+      transform: translateY(0) rotate(0deg) scale(1);
+    }
+
+    25% {
+      transform: translateY(-10px) rotate(-3deg) scale(1.02);
+    }
+
+    50% {
+      transform: translateY(-5px) rotate(3deg) scale(0.98);
+    }
+
+    75% {
+      transform: translateY(-12px) rotate(-1deg) scale(1.01);
+    }
+
+    100% {
+      transform: translateY(0) rotate(0deg) scale(1);
+    }
+  }
+
+  @keyframes containerFloat {
+    0%, 100% {
+      transform: translateX(0);
+    }
+
+    50% {
+      transform: translateX(5px);
+    }
+  }
+}
+
+/* 터치 기기 최적화 */
+@media (hover: none) and (pointer: coarse) {
+  .control-button:hover {
+    transform: none;
+    box-shadow: 0 8px 15px rgba(255, 107, 107, 0.3);
+    background: linear-gradient(45deg, #ff6b6b, #ffa500);
+  }
+
+  .control-button:active {
+    transform: scale(0.95);
+    transition: transform 0.1s ease;
+  }
+}
+
+/* 반응형 디자인 - 아주 작은 모바일 */
+@media (max-width: 360px) {
+  .dancing-cat-container {
+    gap: 0.8rem;
+    padding: 0.8rem 0.3rem;
+  }
+
+  .cat-wrapper {
+    width: 150px;
+    height: 150px;
+  }
+
+  .cat-image {
+    width: 120px;
+    height: 120px;
+  }
+
+  .control-button {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    min-width: 90px;
+    max-width: 120px;
+  }
+
+  .controls {
+    gap: 0.6rem;
+    max-width: 260px;
+  }
+
+  .dance-counter {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.6rem;
+  }
+
+  .instructions {
+    padding: 0.6rem 0.8rem;
+    max-width: 260px;
+  }
+
+  .instructions p {
+    font-size: 0.8rem;
+  }
+}
+
+/* 가로 모드 최적화 */
+@media (max-height: 600px) and (orientation: landscape) {
+  .dancing-cat-container {
+    gap: 0.8rem;
+    padding: 0.5rem;
+    min-height: auto;
+  }
+
+  .cat-wrapper {
+    width: 180px;
+    height: 180px;
+  }
+
+  .cat-image {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+/* 고해상도 디스플레이 최적화 */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .cat-image {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: optimize-contrast;
+  }
+}
